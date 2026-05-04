@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ed-Skill Academy</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#020617">
+</head>
+<body>
+    <div id="app">
+        <!-- Login View -->
+        <section id="view-login" class="view active">
+            <div class="login-container">
+                <div class="logo">
+                    <img src="logo.png" alt="Ed-Skill Academy" class="logo-img">
+                    <h1>Ed-Skill Academy</h1>
+                    <p id="login-subtitle">Innovate, Educate, Elevate</p>
+                </div>
+                
+                <form id="login-form" class="glass-card" style="padding: 30px;">
+                    <div class="role-selector">
+                        <input type="radio" name="login-role" id="role-instructor" value="Instructor" checked>
+                        <label for="role-instructor">Instructor</label>
+                        <input type="radio" name="login-role" id="role-admin" value="Admin">
+                        <label for="role-admin">Admin</label>
+                    </div>
+
+                    <div class="input-group">
+                        <label>User Name</label>
+                        <input type="text" id="teacher-name" placeholder="Enter name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="teacher-password" placeholder="••••••••" required>
+                    </div>
+
+                    <button type="submit" id="login-btn" class="btn-primary">Sign In</button>
+                    
+                    <div id="register-toggle-box" style="text-align: center; margin-top: 20px; font-size: 0.85rem;">
+                        <p>New? <a href="#" id="toggle-register" style="color: var(--primary); text-decoration: none; font-weight: 800;">Create Account</a></p>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Dashboard View -->
+        <section id="view-dashboard" class="view">
+            <header>
+                <div class="greeting">
+                    <p id="time-greeting">Good Morning,</p>
+                    <h2 id="display-teacher-name">User</h2>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button id="admin-panel-btn" class="btn-primary hidden" style="width: auto; padding: 10px 20px; font-size: 0.8rem;">Admin</button>
+                    <button id="top-logout-btn" class="circle-btn" style="background: rgba(221, 31, 38, 0.1); border-color: rgba(221, 31, 38, 0.2); color: var(--danger);">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="metrics-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="metric-card glass-card">
+                    <span class="label">Total</span>
+                    <span class="value" id="stat-total">0</span>
+                </div>
+                <div class="metric-card glass-card success">
+                    <span class="label">Active</span>
+                    <span class="value" id="stat-active">0</span>
+                </div>
+                <div class="metric-card glass-card danger">
+                    <span class="label">Disc.</span>
+                    <span class="value" id="stat-discontinued">0</span>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-bottom: 15px;">
+                <h3>My Batches</h3>
+            </div>
+            <div id="batch-list" class="list-container">
+                <!-- Batches loaded here -->
+            </div>
+        </section>
+
+        <!-- Attendance View -->
+        <section id="view-attendance" class="view">
+            <div class="header-nav" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px;">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <button class="back-btn circle-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    </button>
+                    <h2 id="current-batch-name">Batch Name</h2>
+                </div>
+                <input type="date" id="attendance-date" class="date-selector glass-card" style="width: auto; border-radius: 8px; padding: 5px 10px; font-size: 0.8rem;">
+            </div>
+            <div id="student-attendance-list" class="list-container">
+                <!-- Students loaded here -->
+            </div>
+        </section>
+
+        <!-- Students View (Full List) -->
+        <section id="view-students" class="view">
+            <div class="header-nav" style="margin-bottom: 20px;">
+                <h2>All Students</h2>
+                <div class="search-bar" style="margin-top: 15px;">
+                    <input type="text" id="student-search" placeholder="Search students..." class="glass-card">
+                </div>
+            </div>
+            <div id="full-student-list" class="list-container">
+                <!-- Full student list -->
+            </div>
+        </section>
+
+        <!-- Admin View -->
+        <section id="view-admin" class="view">
+            <div class="header-nav" style="display: flex; align-items: center; gap: 15px; margin-bottom: 25px;">
+                <button class="back-btn circle-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                </button>
+                <h2>Admin Console</h2>
+            </div>
+            
+            <div class="admin-section">
+                <h3>Teacher Approvals</h3>
+                <div id="teacher-approval-list" class="list-container"></div>
+            </div>
+
+            <div class="admin-section">
+                <h3>Global Student List</h3>
+                <div class="search-bar" style="margin-bottom: 15px;">
+                    <input type="text" id="admin-student-search" placeholder="Search ID or Name..." class="glass-card">
+                </div>
+                <div id="admin-student-list" class="list-container"></div>
+            </div>
+            
+            <button id="logout-btn" class="btn-primary" style="background: var(--danger); box-shadow: 0 10px 20px rgba(221, 31, 38, 0.3); margin-top: 20px;">Logout System</button>
+        </section>
+
+        <!-- Bottom Nav -->
+        <nav id="bottom-nav" class="hidden">
+            <button class="nav-item active" data-view="dashboard">
+                <span class="icon">🏠</span>
+                <span class="label">Home</span>
+            </button>
+            <button class="nav-item" data-view="students">
+                <span class="icon">👥</span>
+                <span class="label">Students</span>
+            </button>
+        </nav>
+
+        <!-- Confirmation Toast -->
+        <div id="confirmation-toast" class="toast hidden">
+            <div class="tick-icon">✓</div>
+            <p>Attendance Saved</p>
+        </div>
+
+        <!-- Student Profile Modal -->
+        <div id="profile-modal" class="modal-overlay hidden">
+            <div class="modal-content glass-card">
+                <button id="close-profile" class="close-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+                <div class="modal-header" style="margin-bottom: 20px;">
+                    <h2 id="profile-name">Student Name</h2>
+                </div>
+                <div class="profile-stats">
+                    <div class="month-label">Attendance for <span id="current-month-name">Month</span></div>
+                    <div class="stats-row grid-5">
+                        <div class="stat-box"><span class="val" id="stat-total-present">0</span><span class="lbl">Tot</span></div>
+                        <div class="stat-box"><span class="val" id="stat-pr">0</span><span class="lbl">PR</span></div>
+                        <div class="stat-box"><span class="val" id="stat-ab">0</span><span class="lbl">AB</span></div>
+                        <div class="stat-box"><span class="val" id="stat-ec">0</span><span class="lbl">EC</span></div>
+                        <div class="stat-box"><span class="val" id="stat-cc">0</span><span class="lbl">CC</span></div>
+                    </div>
+                </div>
+                <div id="admin-edit-fields" class="admin-only hidden">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div class="input-group">
+                            <label>Account Status</label>
+                            <select id="edit-status">
+                                <option value="Active">Active</option>
+                                <option value="Discontinued">Discontinued</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Level</label>
+                            <select id="edit-level">
+                                <option value="Junior 1">Junior 1</option>
+                                <option value="Junior 2">Junior 2</option>
+                                <option value="Junior 3">Junior 3</option>
+                                <option value="Junior 4">Junior 4</option>
+                                <option value="Foundation 1">Foundation 1</option>
+                                <option value="Foundation 2">Foundation 2</option>
+                                <option value="Foundation 3">Foundation 3</option>
+                                <option value="Foundation 4">Foundation 4</option>
+                                <option value="Advanced 1">Advanced 1</option>
+                                <option value="Advanced 2">Advanced 2</option>
+                                <option value="Advanced 3">Advanced 3</option>
+                                <option value="Advanced 4">Advanced 4</option>
+                                <option value="GMA">GMA</option>
+                                <option value="GMB">GMB</option>
+                                <option value="GMC">GMC</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="month-fees-box" style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 16px; margin-bottom: 20px; border: 1px dashed var(--glass-border);">
+                        <label style="font-size: 0.75rem; color: var(--accent); font-weight: 800; display: block; margin-bottom: 10px;">MONTHLY FEES TRACKING</label>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <select id="fee-month">
+                                <option value="January">January</option><option value="February">February</option>
+                                <option value="March">March</option><option value="April">April</option>
+                                <option value="May">May</option><option value="June">June</option>
+                                <option value="July">July</option><option value="August">August</option>
+                                <option value="September">September</option><option value="October">October</option>
+                                <option value="November">November</option><option value="December">December</option>
+                            </select>
+                            <select id="fee-status">
+                                <option value="Paid">Paid</option>
+                                <option value="Not Paid">Not Paid</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button id="save-student-data" class="btn-primary" style="height: 50px; padding: 0;">Update Student & Fees</button>
+                </div>
+                <div class="contact-links large" style="display: flex; gap: 10px; margin-top: 20px;">
+                    <a id="call-mother" href="#" class="btn-primary" style="background: rgba(255,255,255,0.05); color: white; flex: 1; text-align: center; text-decoration: none; padding: 15px; font-size: 0.85rem;">📞 Mother</a>
+                    <a id="call-father" href="#" class="btn-primary" style="background: rgba(255,255,255,0.05); color: white; flex: 1; text-align: center; text-decoration: none; padding: 15px; font-size: 0.85rem;">📞 Father</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
